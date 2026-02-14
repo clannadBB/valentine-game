@@ -1,0 +1,2798 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="theme-color" content="#ff6b95">
+    <title>上海情人节之旅</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+input, textarea {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+    min-height: 100vh;
+    min-height: -webkit-fill-available;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+#app {
+    max-width: 600px;
+    margin: 0 auto;
+    min-height: 100vh;
+    min-height: -webkit-fill-available;
+    position: relative;
+    background: rgba(255,255,255, 0.95);
+    box-shadow: 0 0 30px rgba(255, 105, 180, 0.3);
+    width: 100%;
+}
+
+.background-hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.background-hearts::before,
+.background-hearts::after {
+    content: '💕';
+    position: absolute;
+    font-size: 30px;
+    opacity: 0.3;
+    animation: float 6s ease-in-out infinite;
+}
+
+.background-hearts::before {
+    top: 10%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.background-hearts::after {
+    top: 30%;
+    right: 10%;
+    animation-delay: 2s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-20px) rotate(10deg);
+    }
+}
+
+.header {
+    background: linear-gradient(135deg, #ff6b95 0%, #ff8fab 100%);
+    color: white;
+    padding: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(255, 107, 149, 0.3);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.title {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.game-info {
+    display: flex;
+    gap: 15px;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.info-item .label {
+    font-size: 0.7rem;
+    opacity: 0.9;
+}
+
+.info-item .value {
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.nav-bar {
+    display: flex;
+    background: white;
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 600px;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+    z-index: 100;
+}
+
+.nav-btn {
+    flex: 1;
+    border: none;
+    background: none;
+    padding: 12px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #999;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.nav-btn:active {
+    transform: scale(0.95);
+    background: rgba(255, 107, 149, 0.2);
+}
+
+.nav-btn.active {
+    color: #ff6b95;
+    background: rgba(255, 107, 149, 0.1);
+}
+
+.nav-btn .icon {
+    font-size: 1.5rem;
+    margin-bottom: 2px;
+}
+
+.nav-btn .text {
+    font-size: 0.75rem;
+}
+
+.main-content {
+    padding: 20px;
+    padding-bottom: 100px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.welcome-card {
+    background: linear-gradient(135deg, #fff5f7 0%, #ffe4e8 100%);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 2px solid #ffb6c1;
+    box-shadow: 0 4px 15px rgba(255, 182, 193, 0.3);
+}
+
+.welcome-card h2 {
+    color: #ff6b95;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.welcome-card p {
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+.days-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.day-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.day-header {
+    background: linear-gradient(135deg, #ff8fab 0%, #ffb6c1 100%);
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.day-header h3 {
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.day-date {
+    color: white;
+    font-size: 0.8rem;
+    opacity: 0.9;
+}
+
+.day-locations {
+    padding: 10px;
+}
+
+.location-item {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    background: #fff5f7;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.location-item:hover {
+    background: #ffe4e8;
+    transform: translateX(5px);
+}
+
+.location-item:active {
+    transform: scale(0.98);
+    background: #ffd6dc;
+}
+
+.location-item:last-child {
+    margin-bottom: 0;
+}
+
+.location-icon {
+    font-size: 2rem;
+    margin-right: 12px;
+}
+
+.location-info {
+    flex: 1;
+}
+
+.location-info h4 {
+    color: #333;
+    font-size: 0.95rem;
+    margin-bottom: 3px;
+}
+
+.location-info p {
+    color: #999;
+    font-size: 0.8rem;
+}
+
+.location-status {
+    font-size: 1.2rem;
+}
+
+.location-item.checked .location-status::after {
+    content: '✅';
+}
+
+.location-item.checked {
+    cursor: pointer;
+}
+
+.location-item.checked:hover {
+    background: #ffd6dc;
+}
+
+.checkin-header,
+.rewards-header,
+.letter-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.checkin-header h2,
+.rewards-header h2,
+.letter-header h2 {
+    color: #ff6b95;
+    font-size: 1.3rem;
+    margin-bottom: 5px;
+}
+
+.checkin-header p,
+.rewards-header p,
+.letter-header p {
+    color: #999;
+    font-size: 0.9rem;
+}
+
+.checkin-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.checkin-item {
+    background: white;
+    border-radius: 12px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.checkin-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.checkin-item:active {
+    transform: scale(0.98);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.checkin-item.checked {
+    opacity: 0.6;
+    cursor: pointer;
+}
+
+.checkin-item.checked:hover {
+    opacity: 0.8;
+    background: #ffe4e8;
+}
+
+.checkin-item-icon {
+    font-size: 2rem;
+    margin-right: 15px;
+}
+
+.checkin-item-info {
+    flex: 1;
+}
+
+.checkin-item-info h4 {
+    color: #333;
+    font-size: 1rem;
+    margin-bottom: 3px;
+}
+
+.checkin-item-info p {
+    color: #999;
+    font-size: 0.8rem;
+}
+
+.checkin-item-status {
+    font-size: 1.5rem;
+}
+
+.checkin-item.checked .checkin-item-status::after {
+    content: '✅';
+}
+
+.points-display {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.points-circle {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff6b95 0%, #ff8fab 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+    box-shadow: 0 4px 20px rgba(255, 107, 149, 0.4);
+}
+
+.points-number {
+    font-size: 3rem;
+    font-weight: 700;
+    color: white;
+}
+
+.points-label {
+    color: white;
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.rewards-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.reward-item {
+    background: white;
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.reward-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.reward-item.locked {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.reward-icon {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.reward-name {
+    color: #333;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.reward-points {
+    color: #ff6b95;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.reward-stamp {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-15deg);
+    font-size: 2rem;
+    font-weight: bold;
+    color: #ff6b95;
+    border: 3px solid #ff6b95;
+    padding: 5px 15px;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.9);
+    pointer-events: none;
+    z-index: 10;
+    opacity: 0.3;
+}
+
+@keyframes stampAnimation {
+    0% {
+        transform: translate(-50%, -50%) rotate(-15deg) scale(3);
+        opacity: 0;
+    }
+    50% {
+        transform: translate(-50%, -50%) rotate(-15deg) scale(1.2);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) rotate(-15deg) scale(1);
+        opacity: 1;
+    }
+}
+
+.letter-progress {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 20px;
+    background: #ffe4e8;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ff6b95 0%, #ff8fab 100%);
+    transition: width 0.5s ease;
+    width: 0%;
+}
+
+.progress-text {
+    color: #999;
+    font-size: 0.9rem;
+}
+
+.letter-content {
+    min-height: 300px;
+}
+
+.letter-locked {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.lock-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+}
+
+.letter-locked h3 {
+    color: #ff6b95;
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+.letter-locked p {
+    color: #999;
+    font-size: 0.9rem;
+}
+
+.letter-unlocked {
+    background: #fff5f7;
+    border-radius: 15px;
+    padding: 25px;
+    border: 2px solid #ffb6c1;
+    box-shadow: 0 4px 15px rgba(255, 182, 193, 0.3);
+}
+
+.letter-unlocked h3 {
+    color: #ff6b95;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.coupon-unlocked {
+    animation: fadeIn 0.5s ease;
+}
+
+.unlock-animation {
+    text-align: center;
+    padding: 30px 20px;
+    background: linear-gradient(135deg, #fff5f7 0%, #ffe4e8 100%);
+    border-radius: 15px;
+    margin-bottom: 25px;
+    position: relative;
+    overflow: hidden;
+}
+
+.unlock-icon {
+    font-size: 4rem;
+    margin-bottom: 15px;
+    animation: bounce 1s ease infinite;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.unlock-animation h3 {
+    color: #ff6b95;
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.unlock-animation p {
+    color: #666;
+    font-size: 0.95rem;
+}
+
+.unlock-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    animation: fadeIn 0.3s ease;
+}
+
+.unlock-overlay.fade-out {
+    animation: fadeOut 0.5s ease forwards;
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+.unlock-modal {
+    background: linear-gradient(135deg, #fff5f7 0%, #ffe4e8 100%);
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    animation: scaleIn 0.5s ease;
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.unlock-content {
+    position: relative;
+    z-index: 2;
+}
+
+.unlock-icon-big {
+    font-size: 5rem;
+    animation: shake 0.5s ease, bounce 1s ease infinite 0.5s;
+}
+
+@keyframes shake {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-10deg); }
+    75% { transform: rotate(10deg); }
+}
+
+.unlock-content h2 {
+    color: #ff6b95;
+    font-size: 2rem;
+    margin: 20px 0 10px;
+}
+
+.unlock-content p {
+    color: #666;
+    font-size: 1rem;
+    margin-bottom: 20px;
+}
+
+.unlock-reveal {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #ff6b95;
+    padding: 10px 20px;
+    background: white;
+    border-radius: 10px;
+    animation: pulse 0.5s ease;
+}
+
+@keyframes pulse {
+    0% { transform: scale(0); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.unlock-particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.unlock-particles::before {
+    content: '🎉 ✨ 💕 🎊 💖 🎁';
+    position: absolute;
+    font-size: 2rem;
+    animation: particles 2s ease infinite;
+}
+
+@keyframes particles {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.love-letter-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    animation: fadeIn 0.5s ease;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.love-letter-overlay.fade-out {
+    animation: fadeOut 0.5s ease forwards;
+}
+
+.love-letter-container {
+    width: 100%;
+    max-width: 400px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.love-letter-paper {
+    background: linear-gradient(135deg, #fff9f0 0%, #fff5e6 100%);
+    border-radius: 15px;
+    padding: 30px 25px;
+    box-shadow: 0 10px 40px rgba(255, 107, 149, 0.3);
+    animation: letterSlideUp 0.5s ease;
+    position: relative;
+}
+
+@keyframes letterSlideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.love-letter-paper::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #ff6b95, #ff8fab, #ff6b95);
+    border-radius: 15px 15px 0 0;
+}
+
+.love-letter-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.love-letter-icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.love-letter-header h2 {
+    color: #ff6b95;
+    font-size: 1.8rem;
+    margin: 0;
+}
+
+.love-letter-content {
+    color: #333;
+    line-height: 1.8;
+}
+
+.love-letter-greeting {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #ff6b95;
+    margin-bottom: 15px;
+}
+
+.love-letter-body {
+    font-size: 0.95rem;
+    text-indent: 2em;
+}
+
+.love-letter-body p {
+    margin-bottom: 12px;
+}
+
+.love-letter-footer {
+    margin-top: 20px;
+    text-align: right;
+}
+
+.love-letter-signature {
+    font-size: 0.9rem;
+    color: #666;
+    margin: 0;
+}
+
+.love-letter-close-btn {
+    display: block;
+    width: 100%;
+    margin-top: 25px;
+    padding: 12px;
+    background: linear-gradient(135deg, #ff6b95 0%, #ff8fab 100%);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.love-letter-close-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 107, 149, 0.4);
+}
+
+.confetti {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.confetti::before,
+.confetti::after {
+    content: '🎉';
+    position: absolute;
+    font-size: 2rem;
+    animation: confettiFall 3s ease-in-out infinite;
+}
+
+.confetti::before {
+    top: -20px;
+    left: 20%;
+    animation-delay: 0s;
+}
+
+.confetti::after {
+    top: -20px;
+    right: 20%;
+    animation-delay: 1s;
+}
+
+.confetti .confetti-item {
+    position: absolute;
+    font-size: 1.5rem;
+    animation: confettiFall 2.5s ease-in-out infinite;
+}
+
+@keyframes confettiFall {
+    0% {
+        transform: translateY(-20px) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(200px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.coupon-cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.coupon-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    animation: slideUp 0.5s ease forwards;
+    opacity: 0;
+    transform: translateY(20px);
+    cursor: pointer;
+}
+
+@keyframes slideUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.coupon-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.coupon-card.clicked {
+    animation: cardClick 0.5s ease;
+}
+
+@keyframes cardClick {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(0.95);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.coupon-card-header {
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    font-weight: 600;
+}
+
+.coupon-card[data-color="#ff6b95"] .coupon-card-header {
+    background: linear-gradient(135deg, #ff6b95 0%, #ff8fab 100%);
+}
+
+.coupon-card[data-color="#ff8fab"] .coupon-card-header {
+    background: linear-gradient(135deg, #ff8fab 0%, #ffb6c1 100%);
+}
+
+.coupon-card[data-color="#ffb6c1"] .coupon-card-header {
+    background: linear-gradient(135deg, #ffb6c1 0%, #ffc0cb 100%);
+}
+
+.coupon-card[data-color="#ffc0cb"] .coupon-card-header {
+    background: linear-gradient(135deg, #ffc0cb 0%, #ffd6dc 100%);
+}
+
+.coupon-card[data-color="#ff69b4"] .coupon-card-header {
+    background: linear-gradient(135deg, #ff69b4 0%, #ff6b95 100%);
+}
+
+.coupon-card[data-color="#ff1493"] .coupon-card-header {
+    background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
+}
+
+.coupon-icon {
+    font-size: 1.8rem;
+}
+
+.coupon-title {
+    font-size: 1rem;
+}
+
+.coupon-card-body {
+    padding: 15px;
+}
+
+.coupon-card-body p {
+    color: #666;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.coupon-card-footer {
+    padding: 10px 15px;
+    background: #f9f9f9;
+    border-top: 1px dashed #ddd;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.coupon-stamp {
+    color: #999;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal.active {
+    display: flex;
+    animation: modalFadeIn 0.3s ease;
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.modal-content {
+    background: white;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 400px;
+    max-height: 80vh;
+    overflow-y: auto;
+    animation: modalSlideUp 0.3s ease;
+}
+
+@keyframes modalSlideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.modal-header h3 {
+    color: #333;
+    font-size: 1.1rem;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: #999;
+    cursor: pointer;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+.location-image {
+    width: 100%;
+    height: 200px;
+    background: #f5f5f5;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+.image-placeholder {
+    font-size: 4rem;
+    opacity: 0.3;
+}
+
+.location-details {
+    margin-bottom: 20px;
+}
+
+.location-address {
+    color: #999;
+    font-size: 0.85rem;
+    margin-bottom: 10px;
+}
+
+.location-description {
+    color: #666;
+    line-height: 1.6;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+.nearby-section {
+    background: #fff5f7;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.nearby-section h4 {
+    color: #ff6b95;
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.nearby-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 10px;
+    padding: 8px;
+    background: white;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.nearby-item:last-child {
+    margin-bottom: 0;
+}
+
+.nearby-item-icon {
+    font-size: 1.2rem;
+    margin-right: 10px;
+    flex-shrink: 0;
+}
+
+.nearby-item-content {
+    flex: 1;
+}
+
+.nearby-item-name {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 3px;
+}
+
+.nearby-item-desc {
+    color: #999;
+    font-size: 0.8rem;
+}
+
+.checkin-btn-container {
+    text-align: center;
+}
+
+.checkin-btn {
+    background: linear-gradient(135deg, #ff6b95 0%, #ff8fab 100%);
+    color: white;
+    border: none;
+    padding: 12px 40px;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 107, 149, 0.4);
+    -webkit-tap-highlight-color: transparent;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.checkin-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 107, 149, 0.5);
+}
+
+.checkin-btn:active {
+    transform: translateY(0) scale(0.98);
+    box-shadow: 0 2px 10px rgba(255, 107, 149, 0.3);
+}
+
+.success-modal {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.success-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    animation: successPulse 0.5s ease;
+}
+
+@keyframes successPulse {
+    0% {
+        transform: scale(0);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.success-modal h3 {
+    color: #ff6b95;
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.success-modal p {
+    color: #666;
+    font-size: 1rem;
+    margin-bottom: 20px;
+}
+
+.points-gained {
+    color: #ff6b95;
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.close-success-btn {
+    background: linear-gradient(135deg, #ff6b95 0%, #ff8fab 100%);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.close-success-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(255, 107, 149, 0.4);
+}
+
+@media (max-width: 480px) {
+    .title {
+        font-size: 1rem;
+    }
+    
+    .info-item .value {
+        font-size: 1rem;
+    }
+    
+    .rewards-list {
+        grid-template-columns: 1fr;
+    }
+    
+    .points-circle {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .points-number {
+        font-size: 2.5rem;
+    }
+    
+    .welcome-card {
+        padding: 15px;
+    }
+    
+    .welcome-card h2 {
+        font-size: 1rem;
+    }
+    
+    .welcome-card p {
+        font-size: 0.85rem;
+    }
+    
+    .day-header {
+        padding: 12px;
+    }
+    
+    .day-header h3 {
+        font-size: 0.9rem;
+    }
+    
+    .day-date {
+        font-size: 0.7rem;
+    }
+    
+    .location-item {
+        padding: 10px;
+    }
+    
+    .location-icon {
+        font-size: 1.5rem;
+        margin-right: 10px;
+    }
+    
+    .location-info h4 {
+        font-size: 0.85rem;
+    }
+    
+    .location-info p {
+        font-size: 0.75rem;
+    }
+    
+    .location-status {
+        font-size: 1rem;
+    }
+    
+    .checkin-item {
+        padding: 12px;
+    }
+    
+    .checkin-item-icon {
+        font-size: 1.5rem;
+        margin-right: 12px;
+    }
+    
+    .checkin-item-info h4 {
+        font-size: 0.9rem;
+    }
+    
+    .checkin-item-info p {
+        font-size: 0.75rem;
+    }
+    
+    .checkin-item-status {
+        font-size: 1.2rem;
+    }
+    
+    .reward-item {
+        padding: 12px;
+    }
+    
+    .reward-icon {
+        font-size: 2rem;
+        margin-bottom: 8px;
+    }
+    
+    .reward-name {
+        font-size: 0.85rem;
+    }
+    
+    .reward-points {
+        font-size: 0.8rem;
+    }
+    
+    .letter-locked {
+        padding: 30px 15px;
+    }
+    
+    .lock-icon {
+        font-size: 3rem;
+        margin-bottom: 15px;
+    }
+    
+    .letter-locked h3 {
+        font-size: 1.1rem;
+    }
+    
+    .letter-locked p {
+        font-size: 0.85rem;
+    }
+    
+    .letter-unlocked {
+        padding: 20px;
+    }
+    
+    .letter-unlocked h3 {
+        font-size: 1.1rem;
+        margin-bottom: 12px;
+    }
+    
+    .letter-text {
+        font-size: 0.9rem;
+    }
+    
+    .coupon-cards-container {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    
+    .coupon-card {
+        animation-delay: 0s !important;
+    }
+    
+    .unlock-icon {
+        font-size: 3rem;
+    }
+    
+    .unlock-animation h3 {
+        font-size: 1.2rem;
+    }
+    
+    .unlock-animation p {
+        font-size: 0.85rem;
+    }
+    
+    .modal-content {
+        max-width: 90%;
+        max-height: 85vh;
+    }
+    
+    .location-image {
+        height: 150px;
+    }
+    
+    .location-address {
+        font-size: 0.8rem;
+    }
+    
+    .location-description {
+        font-size: 0.85rem;
+    }
+    
+    .nearby-section {
+        padding: 12px;
+        margin-bottom: 12px;
+    }
+    
+    .nearby-section h4 {
+        font-size: 0.85rem;
+        margin-bottom: 8px;
+    }
+    
+    .nearby-item {
+        padding: 6px;
+        font-size: 0.8rem;
+        margin-bottom: 8px;
+    }
+    
+    .nearby-item-icon {
+        font-size: 1rem;
+        margin-right: 8px;
+    }
+    
+    .nearby-item-name {
+        font-size: 0.85rem;
+    }
+    
+    .nearby-item-desc {
+        font-size: 0.75rem;
+    }
+    
+    .checkin-btn {
+        padding: 10px 30px;
+        font-size: 0.95rem;
+    }
+    
+    .success-modal {
+        padding: 30px 15px;
+    }
+    
+    .success-icon {
+        font-size: 3rem;
+        margin-bottom: 15px;
+    }
+    
+    .success-modal h3 {
+        font-size: 1.3rem;
+    }
+    
+    .success-modal p {
+        font-size: 0.9rem;
+        margin-bottom: 15px;
+    }
+    
+    .close-success-btn {
+        padding: 10px 25px;
+        font-size: 0.95rem;
+    }
+    
+    .main-content {
+        padding: 15px;
+        padding-bottom: 90px;
+    }
+    
+    .header {
+        padding: 15px;
+    }
+    
+    .nav-btn {
+        padding: 10px 0;
+    }
+    
+    .nav-btn .icon {
+        font-size: 1.3rem;
+    }
+    
+    .nav-btn .text {
+        font-size: 0.7rem;
+    }
+}
+
+@media (max-width: 375px) {
+    .title {
+        font-size: 0.9rem;
+    }
+    
+    .info-item .value {
+        font-size: 0.9rem;
+    }
+    
+    .points-circle {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .points-number {
+        font-size: 2rem;
+    }
+    
+    .points-label {
+        font-size: 0.8rem;
+    }
+    
+    .welcome-card h2 {
+        font-size: 0.95rem;
+    }
+    
+    .location-icon {
+        font-size: 1.3rem;
+    }
+    
+    .checkin-item-icon {
+        font-size: 1.3rem;
+    }
+}
+
+/* iOS Safari specific fixes */
+@supports (-webkit-touch-callout: none) {
+    .main-content {
+        padding-bottom: 100px;
+    }
+    
+    .nav-bar {
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+}
+    </style>
+</head>
+<body>
+    <div id="app">
+        <div class="background-hearts"></div>
+        
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">💕 上海情人节之旅 💕</h1>
+                <div class="game-info">
+                    <div class="info-item">
+                        <span class="label">积分</span>
+                        <span class="value" id="points">0</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">进度</span>
+                        <span class="value"><span id="progress">0</span>/12</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <nav class="nav-bar">
+            <button class="nav-btn active" data-page="home">
+                <span class="icon">🏠</span>
+                <span class="text">首页</span>
+            </button>
+            <button class="nav-btn" data-page="checkin">
+                <span class="icon">📍</span>
+                <span class="text">打卡</span>
+            </button>
+            <button class="nav-btn" data-page="rewards">
+                <span class="icon">🎁</span>
+                <span class="text">奖励</span>
+            </button>
+            <button class="nav-btn" data-page="letter">
+                <span class="icon">🎁</span>
+                <span class="text">神秘礼物</span>
+            </button>
+        </nav>
+
+        <main class="main-content">
+            <div id="home-page" class="page active">
+                <div class="welcome-card">
+                    <h2>亲爱的，欢迎来到我们的上海情人节之旅！</h2>
+                    <p>这是一场特别的旅行，每一个打卡点都承载着我对你的爱意。</p>
+                    <p>完成所有打卡，解锁专属神秘礼物 🎁</p>
+                </div>
+
+                <div class="days-container">
+                    <div class="day-card" data-day="1">
+                        <div class="day-header">
+                            <h3>第一日</h3>
+                            <span class="day-date">人民广场 → 图书馆 → 外滩</span>
+                        </div>
+                        <div class="day-locations">
+                            <div class="location-item" data-location="1">
+                                <div class="location-icon">🏛️</div>
+                                <div class="location-info">
+                                    <h4>人民广场</h4>
+                                    <p>上海的城市中心</p>
+                                </div>
+                                <div class="location-status"></div>
+                            </div>
+                            <div class="location-item" data-location="2">
+                                <div class="location-icon">📚</div>
+                                <div class="location-info">
+                                    <h4>上海图书馆</h4>
+                                    <p>知识的殿堂</p>
+                                </div>
+                                <div class="location-status"></div>
+                            </div>
+                            <div class="location-item" data-location="3">
+                                <div class="location-icon">🌃</div>
+                                <div class="location-info">
+                                    <h4>外滩南京路</h4>
+                                    <p>繁华的都市夜景</p>
+                                </div>
+                                <div class="location-status"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="day-card" data-day="2">
+                        <div class="day-header">
+                            <h3>第二日</h3>
+                            <span class="day-date">上海迪士尼乐园</span>
+                        </div>
+                        <div class="day-locations">
+                            <div class="location-item" data-location="4">
+                                <div class="location-icon">🏰</div>
+                                <div class="location-info">
+                                    <h4>迪士尼乐园</h4>
+                                    <p>童话世界的魔法</p>
+                                </div>
+                                <div class="location-status"></div>
+                            </div>
+                            <div class="location-item" data-location="5">
+                                <div class="location-icon">🎢</div>
+                                <div class="location-info">
+                                    <h4>迪士尼城堡</h4>
+                                    <p>梦想开始的地方</p>
+                                </div>
+                                <div class="location-status"></div>
+                            </div>
+                            <div class="location-item" data-location="6">
+                                <div class="location-icon">🎆</div>
+                                <div class="location-info">
+                                    <h4>烟花秀</h4>
+                                    <p>浪漫的夜空</p>
+                                </div>
+                                <div class="location-status"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="day-card" data-day="3">
+                        <div class="day-header">
+                            <h3>第三日</h3>
+                            <span class="day-date">Citywalk → 博物馆 → 陆家嘴</span>
+                        </div>
+                        <div class="day-locations">
+                            <div class="location-item" data-location="7">
+                                <div class="location-icon">🚶</div>
+                                <div class="location-info">
+                                    <h4>Citywalk</h4>
+                                    <p>漫步上海街头</p>
+                                </div>
+                                <div class="location-status"></div>
+                            </div>
+                            <div class="location-item" data-location="8">
+                                <div class="location-icon">🏛️</div>
+                                <div class="location-info">
+                                    <h4>上海博物馆</h4>
+                                    <p>历史的沉淀</p>
+                                </div>
+                                <div class="location-status"></div>
+                            </div>
+                            <div class="location-item" data-location="9">
+                                <div class="location-icon">🏙️</div>
+                                <div class="location-info">
+                                    <h4>陆家嘴/东方明珠</h4>
+                                    <p>现代都市的象征</p>
+                                </div>
+                                <div class="location-status"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="day-card" data-day="4">
+                        <div class="day-header">
+                            <h3>第四日</h3>
+                            <span class="day-date">新场古镇 → 迪士尼小镇</span>
+                        </div>
+                        <div class="day-locations">
+                            <div class="location-item" data-location="10">
+                                <div class="location-icon">🏘️</div>
+                                <div class="location-info">
+                                    <h4>新场古镇</h4>
+                                    <p>古朴的水乡风情</p>
+                                </div>
+                                <div class="location-status"></div>
+                            </div>
+                            <div class="location-item" data-location="11">
+                                <div class="location-icon">🎪</div>
+                                <div class="location-info">
+                                    <h4>迪士尼小镇</h4>
+                                    <p>休闲购物时光</p>
+                                </div>
+                                <div class="location-status"></div>
+                            </div>
+                            <div class="location-item" data-location="12">
+                                <div class="location-icon">💕</div>
+                                <div class="location-info">
+                                    <h4>终点站</h4>
+                                    <p>爱的终点</p>
+                                </div>
+                                <div class="location-status"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="checkin-page" class="page">
+                <div class="checkin-header">
+                    <h2>📍 打卡地点</h2>
+                    <p>选择一个地点进行打卡</p>
+                </div>
+                <div class="checkin-list" id="checkin-list"></div>
+            </div>
+
+            <div id="rewards-page" class="page">
+                <div class="rewards-header">
+                    <h2>🎁 奖励中心</h2>
+                    <p>用积分兑换特别的奖励</p>
+                </div>
+                <div class="points-display">
+                    <div class="points-circle">
+                        <span class="points-number" id="rewards-points">0</span>
+                        <span class="points-label">可用积分</span>
+                    </div>
+                </div>
+                <div class="rewards-list" id="rewards-list"></div>
+            </div>
+
+            <div id="letter-page" class="page">
+                <div class="letter-header">
+                    <h2 id="letter-page-title">🎁 神秘礼物</h2>
+                    <p id="letter-page-desc">完成所有打卡解锁神秘礼物</p>
+                </div>
+                <div class="letter-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="letter-progress-fill"></div>
+                    </div>
+                    <p class="progress-text"><span id="letter-progress">0</span>/12 个打卡点</p>
+                </div>
+                <div class="letter-content" id="letter-content">
+                    <div class="letter-locked">
+                        <div class="lock-icon">🔒</div>
+                        <h3 id="letter-locked-title">神秘礼物未解锁</h3>
+                        <p>完成所有打卡点后解锁</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal" id="location-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">地点名称</h3>
+                <button class="close-btn" id="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="location-image" id="location-image">
+                    <div class="image-placeholder">📷</div>
+                </div>
+                <div class="location-details">
+                    <p class="location-address" id="location-address">地址信息</p>
+                    <p class="location-description" id="location-description">地点介绍</p>
+                </div>
+                <div id="nearby-content"></div>
+                <div class="checkin-btn-container">
+                    <button class="checkin-btn" id="do-checkin">📸 打卡</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="success-modal">
+        <div class="modal-content success-modal">
+            <div class="success-icon">✨</div>
+            <h3>打卡成功！</h3>
+            <p>获得 <span class="points-gained">10</span> 积分</p>
+            <button class="close-success-btn">继续</button>
+        </div>
+    </div>
+
+    <script>
+const locations = [
+    {
+        id: 1,
+        name: '人民广场',
+        address: '上海市黄浦区人民大道',
+        description: '人民广场是上海的城市中心，周围环绕着市政府大楼、上海博物馆等重要建筑。这里是上海的地理中心，也是感受这座国际化大都市脉搏的最佳地点。',
+        icon: '🏛️',
+        image: 'https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?w=800&h=600&fit=crop',
+        day: 1,
+        points: 40,
+        nearbyAttractions: [
+            { name: '上海博物馆', icon: '🏛️', desc: '中国古代艺术品的宝库' },
+            { name: '上海大剧院', icon: '🎭', desc: '欣赏精彩演出' },
+            { name: '上海城市规划展示馆', icon: '🏗️', desc: '了解上海城市发展' },
+            { name: '人民公园', icon: '🌳', desc: '城市绿洲，樱花季海棠花海' },
+            { name: '上海老街', icon: '🏘️', desc: '体验上海老弄堂文化' },
+            { name: '上海当代艺术馆', icon: '🎨', desc: '特色展馆' },
+            { name: '延中公园', icon: '🌿', desc: '公园&植物园' },
+            { name: '博爱园', icon: '🌺', desc: '公园&植物园' },
+            { name: '上海感觉园', icon: '🏞️', desc: '地标观景' },
+            { name: '听觉园', icon: '🎵', desc: '地标观景' }
+        ],
+        nearbyFood: [
+            { name: '北步园火锅', icon: '🍲', desc: '手工菜火锅' },
+            { name: '广莲申', icon: '🧁', desc: '点心店' },
+            { name: '陶陶居', icon: '🥢', desc: '正宗粤菜' },
+            { name: '东泰祥生煎', icon: '🥘', desc: '生煎包' },
+            { name: '上扬府', icon: '🍽️', desc: '美食' },
+            { name: '七八冷面', icon: '🍜', desc: '延吉美食' },
+            { name: '豫园酒家', icon: '🍲', desc: '传统上海菜' },
+            { name: '无味舒食', icon: '🥬', desc: '创意中式美学' },
+            { name: '老正兴菜馆', icon: '🍲', desc: '本帮菜' },
+            { name: '德兴馆', icon: '🍲', desc: '老字号本帮菜' }
+        ]
+    },
+    {
+        id: 2,
+        name: '上海图书馆',
+        address: '上海市徐汇区淮海中路1555号',
+        description: '上海图书馆是上海市的标志性文化设施，藏书丰富，环境优雅。在这里，我们可以一起沉浸在知识的海洋中，感受阅读的美好。',
+        icon: '📚',
+        image: 'https://images.unsplash.com/photo-1521587760476-6c12a4b040da?w=800&h=600&fit=crop',
+        day: 1,
+        points: 40,
+        nearbyAttractions: [
+            { name: '徐家汇商圈', icon: '🛍️', desc: '购物休闲' },
+            { name: '徐家汇天主教堂', icon: '⛪', desc: '历史建筑' },
+            { name: '光启公园', icon: '🌳', desc: '纪念徐光启' },
+            { name: '上海交通大学', icon: '🎓', desc: '百年名校' },
+            { name: '港汇恒隆广场', icon: '🏢', desc: '高端购物' },
+            { name: '美罗城', icon: '🏬', desc: '时尚商场' },
+            { name: '徐家汇书院', icon: '📖', desc: '新型阅读空间' },
+            { name: '上海电影博物馆', icon: '🎬', desc: '电影文化' },
+            { name: '宋庆龄故居', icon: '🏛️', desc: '历史名人故居' },
+            { name: '衡山路', icon: '🚶', desc: '文艺街区' }
+        ],
+        nearbyFood: [
+            { name: '美罗城美食', icon: '🍽️', desc: '多种美食选择' },
+            { name: '港汇美食', icon: '🍜', desc: '高端餐饮' },
+            { name: '徐家汇小吃', icon: '🥟', desc: '地道小吃' },
+            { name: '咖啡厅', icon: '☕', desc: '阅读伴侣' },
+            { name: '港式茶餐厅', icon: '🍵', desc: '港式风味' },
+            { name: '日式料理', icon: '🍣', desc: '精致日料' },
+            { name: '西餐厅', icon: '🥩', desc: '浪漫西餐' },
+            { name: '甜品店', icon: '🍰', desc: '甜蜜时光' },
+            { name: '书店咖啡', icon: '📚', desc: '书香咖啡' },
+            { name: '轻食沙拉', icon: '🥗', desc: '健康轻食' }
+        ]
+    },
+    {
+        id: 3,
+        name: '外滩南京路',
+        address: '上海市黄浦区南京东路',
+        description: '外滩是上海最著名的地标之一，黄浦江畔的万国建筑博览群见证了上海的历史变迁。夜晚的灯光秀更是浪漫至极，是情侣漫步的绝佳选择。',
+        icon: '🌃',
+        image: 'https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?w=800&h=600&fit=crop',
+        day: 1,
+        points: 50,
+        nearbyAttractions: [
+            { name: '外滩观光隧道', icon: '🚇', desc: '穿越黄浦江' },
+            { name: '和平饭店', icon: '🏨', desc: '历史悠久的豪华酒店' },
+            { name: '外白渡桥', icon: '🌉', desc: '上海标志性桥梁' },
+            { name: '南京路步行街', icon: '🛍️', desc: '中华商业第一街' },
+            { name: '乐高旗舰店', icon: '🧱', desc: '乐高旗舰店' },
+            { name: '泡泡玛特', icon: '🎁', desc: '潮玩店' },
+            { name: '人民公园', icon: '🌳', desc: '城市绿洲' },
+            { name: '上海当代艺术馆', icon: '🎨', desc: '特色展馆' },
+            { name: '第一食品', icon: '🍬', desc: '老字号食品店' },
+            { name: '南京路小火车', icon: '🚂', desc: '观光小火车' }
+        ],
+        nearbyFood: [
+            { name: '逸道', icon: '🍵', desc: '茶文化主题餐厅' },
+            { name: '外滩八号', icon: '🍽️', desc: '全江景视野餐厅' },
+            { name: '李百蟹', icon: '🦀', desc: '蟹黄面江景餐厅' },
+            { name: '外滩家宴', icon: '🍲', desc: '上海菜' },
+            { name: '舒蔡记生煎', icon: '🥘', desc: '酥脆生煎' },
+            { name: '鲜得来排骨年糕', icon: '🍚', desc: '排骨年糕店' },
+            { name: '红宝石', icon: '🍰', desc: '奶油小方' },
+            { name: '沈大成', icon: '🍡', desc: '糕团店' },
+            { name: '新雅粤菜馆', icon: '🥢', desc: '广帮菜' },
+            { name: '功得林素食', icon: '🥬', desc: '素食餐厅' }
+        ]
+    },
+    {
+        id: 4,
+        name: '上海迪士尼乐园',
+        address: '上海市浦东新区川沙镇黄赵路310号',
+        description: '上海迪士尼是中国大陆首座迪士尼主题乐园，拥有全球最大的迪士尼城堡。在这里，我们可以一起创造属于我们的童话故事。',
+        icon: '🏰',
+        image: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&h=600&fit=crop',
+        day: 2,
+        points: 45,
+        nearbyAttractions: [
+            { name: '翱翔飞跃地平线', icon: '🌍', desc: '常年排队王，早享卡首选' },
+            { name: '七个小矮人矿山车', icon: '⛏️', desc: '适合家庭的刺激过山车' },
+            { name: '创极速光轮', icon: '🏍️', desc: '明日世界区招牌，科技感十足' },
+            { name: '加勒比海盗', icon: '🏴‍☠️', desc: '沉落宝藏之战，视觉效果震撼' },
+            { name: '小飞侠天空奇遇', icon: '✈️', desc: '经典游乐项目' },
+            { name: '雷鸣山漂流', icon: '🚣', desc: '刺激冒险' },
+            { name: '疯狂动物城', icon: '🦊', desc: '热力追踪，沉浸式体验' },
+            { name: '喷气背包', icon: '🚀', desc: '明日世界项目' },
+            { name: '抱抱龙冲天赛车', icon: '🏎️', desc: '玩具总动员项目' },
+            { name: '旋转疯蜜罐', icon: '🍯', desc: '甜蜜旋转' }
+        ],
+        nearbyFood: [
+            { name: '皇家宴会厅', icon: '👑', desc: 'Royal Banquet Hall' },
+            { name: '星露台餐厅', icon: '🌟', desc: 'Starliner Diner' },
+            { name: '巴波萨烧烤', icon: '🍖', desc: 'Barbossa\'s Bounty' },
+            { name: '米奇好伙伴美味集市', icon: '🍲', desc: 'Mickey & Pals Market' },
+            { name: '皮诺丘乡村厨房', icon: '🍝', desc: 'Pinocchio Village Haus' },
+            { name: '老车站商店', icon: '🍦', desc: 'Wandering Moon Restaurant' },
+            { name: '提督·TIDU', icon: '🍜', desc: '迪士尼小镇店' },
+            { name: '一風堂', icon: '🍜', desc: '迪士尼小镇店' },
+            { name: '湊湊火锅', icon: '🍲', desc: '迪士尼小镇店' },
+            { name: '丼丼屋', icon: '🍚', desc: '迪士尼小镇店' }
+        ]
+    },
+    {
+        id: 5,
+        name: '迪士尼城堡',
+        address: '上海迪士尼乐园内',
+        description: '奇幻童话城堡是迪士尼的标志性建筑，白天雄伟壮观，夜晚灯光璀璨。站在城堡前，许下我们的愿望，让爱情在这里绽放。',
+        icon: '🎢',
+        image: 'https://images.unsplash.com/photo-1564399580075-5dfe19c205f3?w=800&h=600&fit=crop',
+        day: 2,
+        points: 45,
+        nearbyAttractions: [
+            { name: '小飞侠天空奇遇', icon: '✈️', desc: '经典游乐项目' },
+            { name: '七个小矮人矿山车', icon: '⛏️', desc: '刺激过山车' },
+            { name: '爱丽丝梦游仙境迷宫', icon: '🐰', desc: '浪漫迷宫' },
+            { name: '奇幻童话城堡', icon: '🏰', desc: '标志性建筑' },
+            { name: '小熊维尼历险记', icon: '🍯', desc: '温馨项目' },
+            { name: '晶彩奇航', icon: '🚢', desc: '水上项目' },
+            { name: '漫游童话时光', icon: '📖', desc: '城堡内部探索' },
+            { name: '疯帽子旋转杯', icon: '🎩', desc: '旋转项目' },
+            { name: '小飞象', icon: '🐘', desc: '经典旋转项目' },
+            { name: '旋转疯蜜罐', icon: '🍯', desc: '甜蜜旋转' }
+        ],
+        nearbyFood: [
+            { name: '皇家宴会厅', icon: '👑', desc: 'Royal Banquet Hall' },
+            { name: '星露台餐厅', icon: '🌟', desc: 'Starliner Diner' },
+            { name: '巴波萨烧烤', icon: '🍖', desc: 'Barbossa\'s Bounty' },
+            { name: '米奇好伙伴美味集市', icon: '🍲', desc: 'Mickey & Pals Market' },
+            { name: '皮诺丘乡村厨房', icon: '🍝', desc: 'Pinocchio Village Haus' },
+            { name: '老车站商店', icon: '🍦', desc: 'Wandering Moon Restaurant' },
+            { name: '提督·TIDU', icon: '🍜', desc: '迪士尼小镇店' },
+            { name: '一風堂', icon: '🍜', desc: '迪士尼小镇店' },
+            { name: '湊湊火锅', icon: '🍲', desc: '迪士尼小镇店' },
+            { name: '丼丼屋', icon: '🍚', desc: '迪士尼小镇店' }
+        ]
+    },
+    {
+        id: 6,
+        name: '烟花秀',
+        address: '上海迪士尼乐园城堡前',
+        description: '迪士尼的烟花秀是每晚的压轴大戏，绚丽的烟花在夜空中绽放，配合着经典的迪士尼音乐，营造出最浪漫的氛围。',
+        icon: '🎆',
+        image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&h=600&fit=crop',
+        day: 2,
+        points: 45,
+        nearbyAttractions: [
+            { name: '城堡舞台', icon: '🎭', desc: '精彩表演' },
+            { name: '奇想花园', icon: '🌸', desc: '休闲漫步' },
+            { name: '旋转疯蜜罐', icon: '🍯', desc: '甜蜜旋转' },
+            { name: '小飞象', icon: '🐘', desc: '经典旋转项目' },
+            { name: '疯帽子旋转杯', icon: '🎩', desc: '旋转项目' },
+            { name: '晶彩奇航', icon: '🚢', desc: '水上项目' },
+            { name: '小熊维尼历险记', icon: '🍯', desc: '温馨项目' },
+            { name: '爱丽丝梦游仙境迷宫', icon: '🐰', desc: '浪漫迷宫' },
+            { name: '漫游童话时光', icon: '📖', desc: '城堡内部探索' },
+            { name: '奇幻童话城堡', icon: '🏰', desc: '标志性建筑' }
+        ],
+        nearbyFood: [
+            { name: '皇家宴会厅', icon: '👑', desc: 'Royal Banquet Hall' },
+            { name: '星露台餐厅', icon: '🌟', desc: 'Starliner Diner' },
+            { name: '巴波萨烧烤', icon: '🍖', desc: 'Barbossa\'s Bounty' },
+            { name: '米奇好伙伴美味集市', icon: '🍲', desc: 'Mickey & Pals Market' },
+            { name: '皮诺丘乡村厨房', icon: '🍝', desc: 'Pinocchio Village Haus' },
+            { name: '老车站商店', icon: '🍦', desc: 'Wandering Moon Restaurant' },
+            { name: '提督·TIDU', icon: '🍜', desc: '迪士尼小镇店' },
+            { name: '一風堂', icon: '🍜', desc: '迪士尼小镇店' },
+            { name: '湊湊火锅', icon: '🍲', desc: '迪士尼小镇店' },
+            { name: '丼丼屋', icon: '🍚', desc: '迪士尼小镇店' }
+        ]
+    },
+    {
+        id: 7,
+        name: 'Citywalk',
+        address: '上海市区街头',
+        description: 'Citywalk是探索城市最好的方式，漫步在上海的街头巷尾，感受这座城市独特的魅力。每一条街道都有属于我们的故事。',
+        icon: '🚶',
+        image: 'https://images.unsplash.com/photo-1444723121867-7a241cacace9?w=800&h=600&fit=crop',
+        day: 3,
+        points: 40,
+        nearbyAttractions: [
+            { name: '武康大楼', icon: '🏛️', desc: '网红打卡点，历史建筑' },
+            { name: '武康路', icon: '🌳', desc: '历史建筑群，梧桐掩映' },
+            { name: '安福路', icon: '☕', desc: '文艺小店，时尚街区' },
+            { name: '愚园路', icon: '🎨', desc: '艺术街区' },
+            { name: '宋庆龄故居', icon: '🏠', desc: '历史名人故居' },
+            { name: '巴金故居', icon: '📚', desc: '文学大师故居' },
+            { name: '上海话剧艺术中心', icon: '🎭', desc: '精彩演出' },
+            { name: '大隐书局', icon: '📖', desc: '网红书店' },
+            { name: '罗密欧阳台', icon: '🌹', desc: '浪漫打卡点' },
+            { name: '衡山路', icon: '🛣️', desc: '历史文化风貌区' }
+        ],
+        nearbyFood: [
+            { name: 'RAC Coffee & Bar', icon: '☕', desc: '法租界咖啡店' },
+            { name: 'Lokal', icon: '☕', desc: '武康路店' },
+            { name: '武康庭', icon: '☕', desc: '咖啡店' },
+            { name: 'SunFlour', icon: '🥐', desc: '安福路店' },
+            { name: 'FUNK & KALE', icon: '🥗', desc: '有机健康简餐' },
+            { name: '老吉士', icon: '🍲', desc: '本帮菜' },
+            { name: '红宝石', icon: '🍰', desc: '奶油小方' },
+            { name: '光明邨大酒家', icon: '🍗', desc: '老字号' },
+            { name: '国际饭店', icon: '🏨', desc: '蝴蝶酥' },
+            { name: '鲜得来排骨年糕', icon: '🍚', desc: '上海特色' }
+        ]
+    },
+    {
+        id: 8,
+        name: '上海博物馆',
+        address: '上海市黄浦区人民大道201号',
+        description: '上海博物馆是中国古代艺术品的宝库，收藏了青铜器、陶瓷器、书法、绘画等珍贵文物。在这里，我们可以一起感受中华文化的博大精深。',
+        icon: '🏛️',
+        image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&h=600&fit=crop',
+        day: 3,
+        points: 40,
+        nearbyAttractions: [
+            { name: '人民广场', icon: '🏛️', desc: '城市中心' },
+            { name: '上海大剧院', icon: '🎭', desc: '艺术演出' },
+            { name: '上海城市规划展示馆', icon: '🏗️', desc: '城市展览' },
+            { name: '人民公园', icon: '🌳', desc: '城市绿洲' },
+            { name: '上海老街', icon: '🏘️', desc: '体验上海老弄堂文化' },
+            { name: '上海当代艺术馆', icon: '🎨', desc: '特色展馆' },
+            { name: '延中公园', icon: '🌿', desc: '公园&植物园' },
+            { name: '博爱园', icon: '🌺', desc: '公园&植物园' },
+            { name: '上海感觉园', icon: '🏞️', desc: '地标观景' },
+            { name: '听觉园', icon: '🎵', desc: '地标观景' }
+        ],
+        nearbyFood: [
+            { name: '北步园火锅', icon: '🍲', desc: '手工菜火锅' },
+            { name: '广莲申', icon: '🧁', desc: '点心店' },
+            { name: '陶陶居', icon: '🥢', desc: '正宗粤菜' },
+            { name: '东泰祥生煎', icon: '🥘', desc: '生煎包' },
+            { name: '上扬府', icon: '🍽️', desc: '美食' },
+            { name: '七八冷面', icon: '🍜', desc: '延吉美食' },
+            { name: '豫园酒家', icon: '🍲', desc: '传统上海菜' },
+            { name: '无味舒食', icon: '🥬', desc: '创意中式美学' },
+            { name: '老正兴菜馆', icon: '🍲', desc: '本帮菜' },
+            { name: '德兴馆', icon: '🍲', desc: '老字号本帮菜' }
+        ]
+    },
+    {
+        id: 9,
+        name: '陆家嘴/东方明珠',
+        address: '上海市浦东新区陆家嘴环路',
+        description: '陆家嘴是上海现代化的象征，东方明珠电视塔、金茂大厦、上海中心大厦等摩天大楼林立。站在高处俯瞰整个上海，感受这座城市的繁华与活力。',
+        icon: '🏙️',
+        image: 'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=800&h=600&fit=crop',
+        day: 3,
+        points: 45,
+        nearbyAttractions: [
+            { name: '东方明珠电视塔', icon: '🗼', desc: '上海地标' },
+            { name: '上海中心大厦', icon: '🏢', desc: '中国第一高楼' },
+            { name: '金茂大厦', icon: '🏨', desc: '88层观光厅' },
+            { name: '上海海洋水族馆', icon: '🐠', desc: '观赏海洋生物' },
+            { name: '上海大自然野生昆虫馆', icon: '🦋', desc: '昆虫博物馆' },
+            { name: '上海环球金融中心', icon: '🏙️', desc: '观光厅' },
+            { name: '上海时光弄堂', icon: '🏮', desc: '怀旧体验' },
+            { name: '上海星空错觉艺术馆', icon: '🎨', desc: '视觉艺术' },
+            { name: '外滩观光隧道', icon: '🚇', desc: '穿越黄浦江' },
+            { name: '上海浦江游览', icon: '🚢', desc: '黄浦江游船' }
+        ],
+        nearbyFood: [
+            { name: '东方明珠旋转餐厅', icon: '🍽️', desc: '高空用餐' },
+            { name: '鼎泰丰', icon: '🥟', desc: '台式小笼包' },
+            { name: '喜茶', icon: '🧋', desc: '网红奶茶' },
+            { name: '李百蟹', icon: '🦀', desc: '蟹黄面江景餐厅' },
+            { name: '鲜得来排骨年糕', icon: '🍚', desc: '陆家嘴店' },
+            { name: '外滩家宴', icon: '🍲', desc: '上海菜' },
+            { name: '红宝石', icon: '🍰', desc: '奶油小方' },
+            { name: '沈大成', icon: '🍡', desc: '糕团店' },
+            { name: '国际饭店', icon: '🏨', desc: '蝴蝶酥' },
+            { name: '稻香村', icon: '🍬', desc: '外滩店' }
+        ]
+    },
+    {
+        id: 10,
+        name: '新场古镇',
+        address: '上海市浦东新区新场镇',
+        description: '新场古镇是一座有着800多年历史的江南水乡古镇，小桥流水、白墙黛瓦，保留着原汁原味的古镇风貌。在这里，我们可以远离城市的喧嚣，享受宁静的时光。',
+        icon: '🏘️',
+        image: 'https://images.unsplash.com/photo-1528164344705-47542687000d?w=800&h=600&fit=crop',
+        day: 4,
+        points: 35,
+        nearbyAttractions: [
+            { name: '南山寺', icon: '🏯', desc: '古寺祈福' },
+            { name: '新场历史文化陈列馆', icon: '📜', desc: '了解古镇历史' },
+            { name: '洪桥', icon: '🌉', desc: '古桥漫步' },
+            { name: '第一茶楼', icon: '🍵', desc: '《色戒》取景地' },
+            { name: '新场古镇老街', icon: '🏘️', desc: '明清建筑群' },
+            { name: '张宅', icon: '🏠', desc: '历史建筑' },
+            { name: '郑宅', icon: '🏠', desc: '历史建筑' },
+            { name: '奚宅', icon: '🏠', desc: '历史建筑' },
+            { name: '新场盐文化博物馆', icon: '🏛️', desc: '了解盐文化' },
+            { name: '新场古镇水乡', icon: '🌊', desc: '江南水乡风光' }
+        ],
+        nearbyFood: [
+            { name: '三姐妹', icon: '🥠', desc: '海棠糕' },
+            { name: '双喜老铺', icon: '🍮', desc: '广式甜品' },
+            { name: '蒋三臭豆腐', icon: '🥘', desc: '招牌臭豆腐' },
+            { name: '乐添兴汤包', icon: '🥟', desc: '汤包' },
+            { name: '竹枝豆张记', icon: '🍲', desc: '鸡汤豆腐花' },
+            { name: '新场老街小吃', icon: '🍢', desc: '传统小吃' },
+            { name: '农家菜', icon: '🥬', desc: '新鲜农家菜' },
+            { name: '古镇茶馆', icon: '🍵', desc: '品茶休憩' },
+            { name: '下沙笋肉烧麦', icon: '🥟', desc: '非遗美食' },
+            { name: '昂刺鱼菜饭', icon: '🍚', desc: '特色菜饭' }
+        ]
+    },
+    {
+        id: 11,
+        name: '迪士尼小镇',
+        address: '上海迪士尼度假区',
+        description: '迪士尼小镇是一个充满活力的购物餐饮娱乐区，拥有众多特色商店和餐厅。在这里，我们可以一起购物、品尝美食，享受悠闲的时光。',
+        icon: '🎪',
+        image: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&h=600&fit=crop',
+        day: 4,
+        points: 35,
+        nearbyAttractions: [
+            { name: '百老汇大道', icon: '🎭', desc: '主题商店' },
+            { name: '小镇市集', icon: '🛍️', desc: '特色商品' },
+            { name: '华特迪士尼大剧院', icon: '🎬', desc: '精彩演出' },
+            { name: '迪士尼世界商店', icon: '🏪', desc: '迪士尼周边' },
+            { name: '乐高迪士尼旗舰店', icon: '🧱', desc: '乐高旗舰店' },
+            { name: '泡泡玛特', icon: '🎁', desc: '潮玩店' },
+            { name: '迪士尼乐园', icon: '🏰', desc: '主题乐园' },
+            { name: '迪士尼酒店', icon: '🏨', desc: '主题酒店' },
+            { name: '星愿公园', icon: '🌳', desc: '休闲公园' },
+            { name: '迪士尼度假区', icon: '🎡', desc: '整个度假区' }
+        ],
+        nearbyFood: [
+            { name: '芝乐坊餐厅', icon: '🍝', desc: '迪士尼小镇店' },
+            { name: '新旺茶餐厅', icon: '🍜', desc: '迪士尼小镇店' },
+            { name: '丼丼屋', icon: '🍚', desc: '迪士尼小镇店' },
+            { name: 'bluefrog蓝蛙', icon: '🍔', desc: '迪士尼小镇店' },
+            { name: '桂满陇', icon: '🍲', desc: '江南市集' },
+            { name: '蔡澜港式点心', icon: '🥟', desc: '迪士尼小镇店' },
+            { name: '湊湊火锅', icon: '🍲', desc: '迪士尼小镇店' },
+            { name: '提督·TIDU', icon: '🍜', desc: '迪士尼小镇店' },
+            { name: '一風堂', icon: '🍜', desc: '迪士尼小镇店' },
+            { name: '喜茶', icon: '🧋', desc: '迪士尼小镇店' }
+        ]
+    },
+    {
+        id: 12,
+        name: '终点站',
+        address: '我们的心中',
+        description: '这是旅程的终点，也是我们爱情的新起点。感谢你陪我走过这段美好的旅程，未来的每一天，我都想和你一起度过。',
+        icon: '💕',
+        image: 'https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=800&h=600&fit=crop',
+        day: 4,
+        points: 60,
+        nearbyAttractions: [
+            { name: '我们的家', icon: '🏠', desc: '温馨的家' },
+            { name: '未来的回忆', icon: '💭', desc: '更多美好时光' },
+            { name: '彼此的心', icon: '❤️', desc: '永远在一起' },
+            { name: '浪漫晚餐', icon: '🕯️', desc: '烛光晚餐' },
+            { name: '星空下漫步', icon: '🌟', desc: '浪漫夜晚' },
+            { name: '手牵手', icon: '🤝', desc: '一起前行' },
+            { name: '拥抱', icon: '🫂', desc: '温暖拥抱' },
+            { name: '微笑', icon: '😊', desc: '幸福微笑' },
+            { name: '约定', icon: '💍', desc: '爱的约定' },
+            { name: '永远', icon: '♾️', desc: '永远的爱' }
+        ],
+        nearbyFood: [
+            { name: '家常菜', icon: '🍲', desc: '为你做的菜' },
+            { name: '爱心早餐', icon: '🥐', desc: '每日的温暖' },
+            { name: '甜蜜时光', icon: '🍰', desc: '一起的每一刻' },
+            { name: '爱的味道', icon: '💕', desc: '爱的味道' },
+            { name: '浪漫晚餐', icon: '🍽️', desc: '浪漫晚餐' },
+            { name: '甜蜜下午茶', icon: '🧁', desc: '甜蜜下午茶' },
+            { name: '爱心便当', icon: '🍱', desc: '爱心便当' },
+            { name: '爱的蛋糕', icon: '🎂', desc: '爱的蛋糕' },
+            { name: '甜蜜水果', icon: '🍓', desc: '甜蜜水果' },
+            { name: '爱的巧克力', icon: '🍫', desc: '爱的巧克力' }
+        ]
+    }
+];
+
+const rewards = [
+    {
+        id: 5,
+        name: '甜蜜甜品',
+        icon: '🍰',
+        points: 60,
+        description: '一起享用甜蜜的甜品'
+    },
+    {
+        id: 4,
+        name: '鲜花惊喜',
+        icon: '💐',
+        points: 75,
+        description: '收到一束美丽的鲜花'
+    },
+    {
+        id: 1,
+        name: '浪漫晚餐',
+        icon: '🍽️',
+        points: 85,
+        description: '一起享用一顿浪漫的晚餐'
+    },
+    {
+        id: 2,
+        name: '电影之夜',
+        icon: '🎬',
+        points: 95,
+        description: '一起看一部浪漫的电影'
+    },
+    {
+        id: 6,
+        name: 'Citywalk漫步',
+        icon: '🚶',
+        points: 100,
+        description: '一起探索城市的街头巷尾'
+    },
+    {
+        id: 3,
+        name: '登山探险',
+        icon: '⛰️',
+        points: 105,
+        description: '一起征服一座山峰'
+    }
+];
+
+const couponCards = [
+    {
+        title: '早起陪伴券',
+        icon: '⏰',
+        description: '凭此券，我可以陪你早起看日出或晨跑',
+        color: '#ff1493'
+    },
+    {
+        title: '美食制作券',
+        icon: '🍳',
+        description: '凭此券，我可以为你做一顿丰盛的美食',
+        color: '#ff69b4'
+    },
+    {
+        title: '陪伴逛街券',
+        icon: '🛍️',
+        description: '凭此券，我可以陪你逛街一整天，不抱怨',
+        color: '#ffc0cb'
+    },
+    {
+        title: '家务全包券',
+        icon: '🧹',
+        description: '凭此券，我可以承包一天的所有家务',
+        color: '#ffb6c1'
+    },
+    {
+        title: '按摩服务券',
+        icon: '💆',
+        description: '凭此券，我可以为你提供全身按摩服务30分钟',
+        color: '#ff8fab'
+    }
+];
+
+let gameState = {
+    points: 0,
+    checkedLocations: [],
+    unlockedRewards: [],
+    hasShownUnlockAnimation: false
+};
+
+function init() {
+    loadGameState();
+    updateUI();
+    setupEventListeners();
+    createFloatingHearts();
+}
+
+function loadGameState() {
+    const saved = localStorage.getItem('valentineGameState');
+    if (saved) {
+        gameState = JSON.parse(saved);
+    }
+}
+
+function saveGameState() {
+    localStorage.setItem('valentineGameState', JSON.stringify(gameState));
+}
+
+function updateUI() {
+    updatePoints();
+    updateProgress();
+    updateLocations();
+    updateCheckinList();
+    updateRewards();
+    updateLetter();
+}
+
+function updatePoints() {
+    document.getElementById('points').textContent = gameState.points;
+    document.getElementById('rewards-points').textContent = gameState.points;
+}
+
+function updateProgress() {
+    const progress = gameState.checkedLocations.length;
+    document.getElementById('progress').textContent = progress;
+    document.getElementById('letter-progress').textContent = progress;
+    
+    const progressFill = document.getElementById('letter-progress-fill');
+    const percentage = (progress / 12) * 100;
+    progressFill.style.width = percentage + '%';
+}
+
+function updateLocations() {
+    const locationItems = document.querySelectorAll('.location-item');
+    locationItems.forEach(item => {
+        const locationId = parseInt(item.dataset.location);
+        const isChecked = gameState.checkedLocations.includes(locationId);
+        item.classList.toggle('checked', isChecked);
+        
+        item.onclick = null;
+        
+        if (isChecked) {
+            item.onclick = () => undoCheckin(locationId);
+        }
+    });
+}
+
+function undoCheckin(locationId) {
+    const location = locations.find(loc => loc.id === locationId);
+    if (location && confirm(`确定要取消"${location.name}"的打卡吗？\n将扣除 ${location.points} 积分`)) {
+        const index = gameState.checkedLocations.indexOf(locationId);
+        if (index > -1) {
+            gameState.checkedLocations.splice(index, 1);
+            gameState.points = Math.max(0, gameState.points - location.points);
+            saveGameState();
+            updateUI();
+        }
+    }
+}
+
+function updateCheckinList() {
+    const checkinList = document.getElementById('checkin-list');
+    checkinList.innerHTML = '';
+    
+    locations.forEach(location => {
+        const isChecked = gameState.checkedLocations.includes(location.id);
+        const item = document.createElement('div');
+        item.className = 'checkin-item' + (isChecked ? ' checked' : '');
+        item.innerHTML = `
+            <div class="checkin-item-icon">${location.icon}</div>
+            <div class="checkin-item-info">
+                <h4>${location.name}</h4>
+                <p>${location.address}</p>
+            </div>
+            <div class="checkin-item-status"></div>
+        `;
+        
+        item.onclick = null;
+        
+        if (isChecked) {
+            item.onclick = () => undoCheckin(location.id);
+        } else {
+            item.onclick = () => showLocationModal(location);
+        }
+        
+        checkinList.appendChild(item);
+    });
+}
+
+function updateRewards() {
+    const rewardsList = document.getElementById('rewards-list');
+    rewardsList.innerHTML = '';
+    
+    rewards.forEach(reward => {
+        const isUnlocked = gameState.unlockedRewards.includes(reward.id);
+        const canUnlock = gameState.points >= reward.points;
+        const item = document.createElement('div');
+        item.className = 'reward-item';
+        item.dataset.id = reward.id;
+        if (!canUnlock && !isUnlocked) {
+            item.classList.add('locked');
+        }
+        
+        let html = `
+            <div class="reward-icon">${reward.icon}</div>
+            <div class="reward-name">${reward.name}</div>
+            <div class="reward-points">${reward.points} 积分</div>
+        `;
+        
+        if (isUnlocked) {
+            html += `<div class="reward-stamp">✓ GET</div>`;
+        }
+        
+        item.innerHTML = html;
+        
+        if (canUnlock && !isUnlocked) {
+            item.addEventListener('click', () => unlockReward(reward));
+        }
+        
+        rewardsList.appendChild(item);
+    });
+}
+
+function updateLetter() {
+    const letterContent = document.getElementById('letter-content');
+    const pageTitle = document.getElementById('letter-page-title');
+    const pageDesc = document.getElementById('letter-page-desc');
+    const lockedTitle = document.getElementById('letter-locked-title');
+    const allChecked = gameState.checkedLocations.length === 12;
+    
+    if (!letterContent) return;
+    
+    if (allChecked) {
+        if (pageTitle) pageTitle.textContent = '🎫 听话券';
+        if (pageDesc) pageDesc.textContent = '完成所有打卡解锁听话券';
+        
+        letterContent.innerHTML = `
+            <div class="coupon-unlocked">
+                <div class="unlock-animation">
+                    <div class="confetti"></div>
+                    <div class="unlock-icon">🎉</div>
+                    <h3>恭喜解锁！</h3>
+                    <p>这是给你的专属听话券</p>
+                </div>
+                <div class="coupon-cards-container">
+                    ${couponCards.map((card, index) => `
+                        <div class="coupon-card" style="animation-delay: ${index * 0.1}s" data-color="${card.color}" data-index="${index}">
+                            <div class="coupon-card-header">
+                                <span class="coupon-icon">${card.icon}</span>
+                                <span class="coupon-title">${card.title}</span>
+                            </div>
+                            <div class="coupon-card-body">
+                                <p>${card.description}</p>
+                            </div>
+                            <div class="coupon-card-footer">
+                                <span class="coupon-stamp">有效期：永久</span>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        `;
+        
+        const couponCardElements = document.querySelectorAll('.coupon-card');
+        couponCardElements.forEach(card => {
+            card.addEventListener('click', () => {
+                card.classList.add('clicked');
+                setTimeout(() => {
+                    card.classList.remove('clicked');
+                }, 500);
+            });
+        });
+    } else {
+        if (pageTitle) pageTitle.textContent = '🎁 神秘礼物';
+        if (pageDesc) pageDesc.textContent = '完成所有打卡解锁神秘礼物';
+        if (lockedTitle) lockedTitle.textContent = '神秘礼物未解锁';
+        
+        letterContent.innerHTML = `
+            <div class="letter-locked">
+                <div class="lock-icon">🔒</div>
+                <h3>神秘礼物未解锁</h3>
+                <p>完成所有打卡点后解锁</p>
+                <p>已完成 ${gameState.checkedLocations.length}/12 个打卡点</p>
+            </div>
+        `;
+    }
+}
+
+function showLocationModal(location) {
+    const modal = document.getElementById('location-modal');
+    document.getElementById('modal-title').textContent = location.name;
+    document.getElementById('location-address').textContent = location.address;
+    document.getElementById('location-description').textContent = location.description;
+    
+    const locationImage = document.getElementById('location-image');
+    locationImage.innerHTML = `<div class="image-placeholder">${location.icon}</div>`;
+    
+    const nearbyContent = document.getElementById('nearby-content');
+    nearbyContent.innerHTML = '';
+    
+    if (location.nearbyAttractions && location.nearbyAttractions.length > 0) {
+        const attractionsSection = document.createElement('div');
+        attractionsSection.className = 'nearby-section';
+        attractionsSection.innerHTML = `
+            <h4>🎡 附近好玩</h4>
+        `;
+        
+        location.nearbyAttractions.forEach(attraction => {
+            const item = document.createElement('div');
+            item.className = 'nearby-item';
+            item.innerHTML = `
+                <div class="nearby-item-icon">${attraction.icon}</div>
+                <div class="nearby-item-content">
+                    <div class="nearby-item-name">${attraction.name}</div>
+                    <div class="nearby-item-desc">${attraction.desc}</div>
+                </div>
+            `;
+            attractionsSection.appendChild(item);
+        });
+        
+        nearbyContent.appendChild(attractionsSection);
+    }
+    
+    if (location.nearbyFood && location.nearbyFood.length > 0) {
+        const foodSection = document.createElement('div');
+        foodSection.className = 'nearby-section';
+        foodSection.innerHTML = `
+            <h4>🍽️ 附近美食</h4>
+        `;
+        
+        location.nearbyFood.forEach(food => {
+            const item = document.createElement('div');
+            item.className = 'nearby-item';
+            item.innerHTML = `
+                <div class="nearby-item-icon">${food.icon}</div>
+                <div class="nearby-item-content">
+                    <div class="nearby-item-name">${food.name}</div>
+                    <div class="nearby-item-desc">${food.desc}</div>
+                </div>
+            `;
+            foodSection.appendChild(item);
+        });
+        
+        nearbyContent.appendChild(foodSection);
+    }
+    
+    const checkinBtn = document.getElementById('do-checkin');
+    checkinBtn.onclick = () => doCheckin(location);
+    
+    modal.classList.add('active');
+    
+    setTimeout(() => {
+        const modalContent = document.querySelector('.modal-content');
+        if (modalContent) {
+            modalContent.scrollTop = 0;
+        }
+    }, 10);
+}
+
+function doCheckin(location) {
+    if (!gameState.checkedLocations.includes(location.id)) {
+        gameState.checkedLocations.push(location.id);
+        gameState.points += location.points;
+        saveGameState();
+        
+        if (location.id === 12) {
+            showLoveLetter();
+        } else {
+            showSuccessModal(location.points);
+        }
+        updateUI();
+    }
+    
+    closeModal();
+}
+
+function showSuccessModal(points) {
+    const modal = document.getElementById('success-modal');
+    modal.querySelector('.points-gained').textContent = points;
+    modal.classList.add('active');
+    
+    const closeBtn = modal.querySelector('.close-success-btn');
+    closeBtn.onclick = () => {
+        modal.classList.remove('active');
+    };
+}
+
+function showLoveLetter() {
+    const overlay = document.createElement('div');
+    overlay.className = 'love-letter-overlay';
+    overlay.innerHTML = `
+        <div class="love-letter-container">
+            <div class="love-letter-paper">
+                <div class="love-letter-header">
+                    <span class="love-letter-icon">💌</span>
+                    <h2>情书</h2>
+                </div>
+                <div class="love-letter-content">
+                    <p class="love-letter-greeting">我家超敏小可爱亲启：</p>
+                    <div class="love-letter-body">
+                        <p>上海之旅一行，充满了许多意料之外的元素，然而反转又总是来的这么快，感觉比想象中更加开心、更加幸运~</p>
+                        <p>去之前肯定不会想到：我们会因为这个小网页游戏没有在苹果手机测试过开启而小小的闹别扭，但其实只是命运想让我们学会如何解决争执与包容彼此。</p>
+                        <p>去之前也不会想到：幸运的路过各种上海图书馆，抬头即是目标（外图）；幸运的体验了上海难得的地铁中断却没有迟到（班车）；就连飞机的晚点，也只是为了让我们不留遗憾，走遍新场古镇，感受历史余韵，品味娴静人生。</p>
+                        <p>甚至其实命运是觉得这个小网页游戏应该是彼此喜欢的两个人在情人节当天才能开启的，所以才先是测试这两人的感情，再是送上祝福。塞翁失马焉知非福呢，相信我们的未来也会如此次上海之行一样，微微有些颠簸，但是相信我们会紧握彼此的手，行稳致远……</p>
+                    </div>
+                    <div class="love-letter-footer">
+                        <p class="love-letter-signature">——20260214 10:35 小刘</p>
+                    </div>
+                </div>
+                <button class="love-letter-close-btn">关闭</button>
+            </div>
+        </div>
+    `;
+    document.body.appendChild(overlay);
+    
+    const closeBtn = overlay.querySelector('.love-letter-close-btn');
+    closeBtn.onclick = () => {
+        overlay.classList.add('fade-out');
+        setTimeout(() => {
+            overlay.remove();
+        }, 500);
+    };
+}
+
+function closeModal() {
+    document.getElementById('location-modal').classList.remove('active');
+}
+
+function unlockReward(reward) {
+    if (!gameState.unlockedRewards.includes(reward.id) && gameState.points >= reward.points) {
+        gameState.points -= reward.points;
+        gameState.unlockedRewards.push(reward.id);
+        saveGameState();
+        updateRewards();
+        updatePoints();
+        
+        const rewardItem = document.querySelector(`.reward-item[data-id="${reward.id}"]`);
+        if (rewardItem) {
+            const stamp = document.createElement('div');
+            stamp.className = 'reward-stamp';
+            stamp.innerHTML = '✓ GET';
+            stamp.style.animation = 'stampAnimation 0.5s ease-out';
+            rewardItem.appendChild(stamp);
+        }
+        
+        alert('恭喜！你兑换了"' + reward.name + '"奖励！\n消耗 ' + reward.points + ' 积分');
+    }
+}
+
+function setupEventListeners() {
+    const navBtns = document.querySelectorAll('.nav-btn');
+    navBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const page = btn.dataset.page;
+            switchPage(page);
+        });
+    });
+    
+    const closeBtn = document.getElementById('close-modal');
+    closeBtn.addEventListener('click', closeModal);
+    
+    const modal = document.getElementById('location-modal');
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            closeModal();
+        }
+    });
+}
+
+function switchPage(pageName) {
+    const pages = document.querySelectorAll('.page');
+    pages.forEach(page => page.classList.remove('active'));
+    
+    const navBtns = document.querySelectorAll('.nav-btn');
+    navBtns.forEach(btn => btn.classList.remove('active'));
+    
+    document.getElementById(pageName + '-page').classList.add('active');
+    document.querySelector('[data-page="' + pageName + '"]').classList.add('active');
+    
+    if (pageName === 'letter' && gameState.checkedLocations.length === 12 && !gameState.hasShownUnlockAnimation) {
+        gameState.hasShownUnlockAnimation = true;
+        saveGameState();
+        showUnlockAnimation();
+    }
+}
+
+function showUnlockAnimation() {
+    const overlay = document.createElement('div');
+    overlay.className = 'unlock-overlay';
+    overlay.innerHTML = `
+        <div class="unlock-modal">
+            <div class="unlock-particles"></div>
+            <div class="unlock-content">
+                <div class="unlock-icon-big">🎁</div>
+                <h2>恭喜解锁！</h2>
+                <p>神秘礼物已开启</p>
+                <div class="unlock-reveal">🎫 听话券</div>
+            </div>
+        </div>
+    `;
+    document.body.appendChild(overlay);
+    
+    setTimeout(() => {
+        overlay.classList.add('fade-out');
+        setTimeout(() => {
+            overlay.remove();
+        }, 500);
+    }, 2500);
+}
+
+function createFloatingHearts() {
+    const container = document.querySelector('.background-hearts');
+    const hearts = ['💕', '❤️', '💗', '💖', '💘'];
+    
+    setInterval(() => {
+        const heart = document.createElement('div');
+        heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+        heart.style.cssText = `
+            position: absolute;
+            font-size: ${20 + Math.random() * 20}px;
+            left: ${Math.random() * 100}%;
+            top: 100%;
+            opacity: ${0.3 + Math.random() * 0.3};
+            animation: floatUp ${3 + Math.random() * 2}s linear forwards;
+        `;
+        container.appendChild(heart);
+        
+        setTimeout(() => heart.remove(), 5000);
+    }, 1000);
+}
+
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes floatUp {
+        0% {
+            transform: translateY(0) rotate(0deg);
+            opacity: 0.6;
+        }
+        100% {
+            transform: translateY(-100vh) rotate(360deg);
+            opacity: 0;
+        }
+    }
+`;
+document.head.appendChild(style);
+
+window.resetRewards = function() {
+    gameState.unlockedRewards = [];
+    saveGameState();
+    updateRewards();
+    console.log('已重置所有奖励');
+};
+
+document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
